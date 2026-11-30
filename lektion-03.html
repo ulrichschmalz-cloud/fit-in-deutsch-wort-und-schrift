@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion 3 · Wörter mit Gewicht – Fit in… Durchgängige Sprachbildung</title><style>
+:root{--ink:#1f2933;--muted:#5b6670;--line:#d9dee3;--bg:#f7f8fa;--acc:#0f6e74;--acc2:#e07b39;--ok:#2e7d32;--bad:#c62828;--okbg:#e8f5e9;--badbg:#fdecea}
+*{box-sizing:border-box}body{margin:0;font-family:"Fira Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+header{background:var(--acc);color:#fff;padding:18px 16px 14px}header.S{background:#9a4a14}
+header .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}header h1{margin:4px 0 2px;font-size:24px;line-height:1.2}header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.merke{border-left:6px solid var(--acc2);background:#fff8f2}.merke h2{margin-top:0;font-size:18px}
+h2{font-size:19px;margin:0 0 6px}.instr{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #eef0f2}.row:first-of-type{border-top:0}
+.row .txt{flex:1 1 280px}.opts{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:var(--acc)}button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc);border-radius:8px;padding:8px 16px}button.sec{border-radius:8px}
+.row.ok{background:var(--okbg)}.row.bad{background:var(--badbg)}
+.fb{margin-top:10px;font-size:15px;padding:8px 10px;border-radius:8px;display:none}.fb.show{display:block}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.q{padding:10px 0;border-top:1px solid #eef0f2}.q:first-of-type{border-top:0}.q .qt{font-weight:600;margin-bottom:6px}
+.q label{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;cursor:pointer}.q label.ok{background:var(--okbg);border-color:var(--ok)}.q label.bad{background:var(--badbg);border-color:var(--bad)}
+.q .ex{font-size:14.5px;color:var(--muted);margin-top:4px;display:none}.q.done .ex{display:block}
+.gaptext{line-height:2.3}.gaptext input{font:inherit;font-size:16px;width:10.5em;max-width:60vw;padding:2px 6px;border:none;border-bottom:2px solid var(--acc);background:#f2fbfb}
+.gaptext input.ok{background:var(--okbg);border-color:var(--ok)}.gaptext input.bad{background:var(--badbg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bank span{background:#eef6f6;border:1px dashed var(--acc);border-radius:6px;padding:2px 8px;font-size:15px}
+.ord li{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fff;list-style:none}
+.ord li .t{flex:1}.ord{padding:0;margin:0}.ord li.ok{background:var(--okbg)}.ord li.bad{background:var(--badbg)}
+.ord button{padding:2px 9px;border-radius:6px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.model{display:none;background:#f3f7ff;border:1px solid #c9d6f5;border-radius:8px;padding:10px;margin-top:10px}.model.show{display:block}
+.hints{margin-top:8px;font-size:15px}.hints div{margin:2px 0}
+.checks label{display:block;margin:4px 0;font-size:15.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.score{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:10px;background:#eceff1;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+nav.pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 70px;flex-wrap:wrap}nav.pn a{color:var(--acc);font-weight:600;text-decoration:none}
+.badge{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;background:#eceff1;color:var(--muted);margin-left:6px}
+.done-msg{display:none}.done-msg.show{display:block}
+
+.pform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pf{display:flex;flex-direction:column;font-size:14.5px;color:var(--muted)}.pf span{margin-bottom:3px}
+.pf input,.pf select,.pf textarea{width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;padding:7px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+@media(max-width:600px){.pform{grid-template-columns:minmax(0,1fr)}}
+.pout{margin-top:12px;border:1px solid #c9d6f5;background:#f8faff;border-radius:10px;padding:12px}.pout h3{margin:0 0 8px;font-size:17px}
+.pout table{border-collapse:collapse;width:100%;font-size:15px}.pout th,.pout td{border:1px solid #d5dce6;padding:6px 8px;text-align:left;vertical-align:top}.pout th{width:30%;background:#eef3fb}
+.pout .small,.small{font-size:13.5px;color:var(--muted)}.karte{border:2px dashed var(--acc);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}.karte .kt{font-weight:600;color:var(--acc)}.karte ul{margin:4px 0 0 18px;padding:0}
+button:disabled{opacity:.45;cursor:default}
+@media print{header,nav.pn,.score,footer,.merke,.btns,.fb,.done-msg{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}
+ body.printing #ex>section:not(.printme){display:none} body.printing .pform{display:none}}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 10px 80px}
+.grid a{display:block;text-decoration:none;color:var(--ink)}.grid .card{margin:10px 0}.grid .card:hover{border-color:var(--acc)}
+</style></head>
+<body><header class="S"><div class="k">Fit in… Durchgängige Sprachbildung · Lernkurs</div><h1>Lektion 3 · Wörter mit Gewicht</h1><p>Präzise Verben, Nominalisierungen, Fachwörter · Stufe I: Erkennen</p></header>
+<main><section class="card merke"><h2>Merkkasten</h2><div>Bildungssprache braucht <b>genaue Wörter</b>: statt „machen“ besser <i>durchführen, erstellen, anfertigen</i>. Mit <b>Nominalisierungen</b> fasst du Vorgänge kurz zusammen (<i>verdunsten → die Verdunstung</i>). <b>Zusammengesetzte Wörter</b> (Komposita) erschließt du vom Ende her: <i>Wasserkreislauf</i> = ein Kreislauf des Wassers.</div></section>
+<div id="ex"></div><section class="card done-msg" id="donemsg"></section><nav class="pn"><a href="index.html">⌂ Übersicht</a><a href="lektion-02.html">← Lektion 2</a><a href="lektion-04.html">Lektion 4 →</a></nav></main>
+<div class="score"><span id="sc">0 Punkte</span><div class="bar"><i id="bar"></i></div><button class="sec" id="reset">Neu starten</button></div>
+<footer>© Ulrich Schmalz · Fit in… Durchgängige Sprachbildung · Keine Anmeldung, keine Datenübertragung: Der Fortschritt wird nur lokal in diesem Browser gespeichert.</footer>
+<script>window.PAGE={"id": "l03", "file": "lektion-03.html", "group": "S", "title": "Lektion 3 · Wörter mit Gewicht", "sub": "Präzise Verben, Nominalisierungen, Fachwörter · Stufe I: Erkennen", "merke": "Bildungssprache braucht <b>genaue Wörter<\/b>: statt „machen“ besser <i>durchführen, erstellen, anfertigen<\/i>. Mit <b>Nominalisierungen<\/b> fasst du Vorgänge kurz zusammen (<i>verdunsten → die Verdunstung<\/i>). <b>Zusammengesetzte Wörter<\/b> (Komposita) erschließt du vom Ende her: <i>Wasserkreislauf<\/i> = ein Kreislauf des Wassers.", "ex": [{"type": "gap", "title": "Ersetze „machen“", "instr": "Setze das passende genaue Verb ein.", "bank": ["durchführen", "erstellen", "anfertigen", "stellen", "ziehen"], "text": "Wir wollen einen Versuch {{durchführen}}. Danach sollen wir eine Tabelle {{erstellen|anlegen}}. Zu Hause sollen wir eine Skizze {{anfertigen|zeichnen}}. Am Ende können wir eine Vermutung {{stellen|aufstellen}} und ein Fazit {{ziehen}}."}, {"type": "gap", "title": "Nominalisieren", "instr": "Verwandle den Nebensatz in eine Nominalgruppe.", "text": "weil es stark regnete → wegen des starken {{Regens}}<br>als die Sonne aufging → beim {{Sonnenaufgang|Aufgang der Sonne}}<br>wenn man das Wasser erhitzt → bei der {{Erhitzung|Erwärmung}} des Wassers<br>nachdem der Vertrag unterzeichnet worden war → nach der {{Unterzeichnung}} des Vertrags"}, {"type": "mc", "title": "Komposita erschließen", "instr": "Was bedeutet das Wort?", "qs": [{"q": "Niederschlagsmenge", "opts": ["Eine Menge, die niedergeschlagen ist", "Die Menge des Niederschlags", "Ein Schlag nach unten"], "a": 1, "fb": "Das Grundwort steht am Ende: eine Menge – welche? – des Niederschlags."}, {"q": "Versuchsaufbau", "opts": ["Der Aufbau eines Versuchs", "Ein Versuch, etwas aufzubauen", "Das Gebäude für Versuche"], "a": 0, "fb": "Grundwort: Aufbau. Bestimmungswort: Versuch."}, {"q": "Erzählperspektive", "opts": ["Die Zukunft einer Erzählung", "Der Blickwinkel, aus dem erzählt wird", "Ein Erzähler mit Brille"], "a": 1, "fb": "Perspektive = Blickwinkel; die Erzählperspektive legt fest, wer was wahrnimmt."}]}, {"type": "assign", "title": "Wortfamilie „wärmen“", "instr": "Welche Wortart?", "cats": ["Verb", "Nomen", "Adjektiv"], "items": [["erwärmen", 0], ["die Erwärmung", 1], ["wärmeleitend", 2], ["die Wärmequelle", 1], ["aufwärmen", 0], ["warm", 2]]}, {"type": "write", "title": "Genauer formulieren", "instr": "Verbessere den Satz mit genauen Wörtern: <i>„Wir haben dann was mit dem Wasser gemacht und das Ergebnis aufgeschrieben.“<\/i>", "prompt": "Wir …", "model": "Wir haben das Wasser auf 80 °C erhitzt und die gemessenen Temperaturen in einer Tabelle festgehalten.", "keywords": [["genaues Verb statt „was gemacht“", "erhitz|erwärm|gefiltert|filtriert|gemessen|abgekühlt|gekocht|verdampf"], ["genaues Verb statt „aufgeschrieben“", "festgehalten|notiert|protokolliert|eingetragen|dokumentiert"]], "checks": ["Ich habe „machen“ und „was“ ersetzt.", "Ich nenne konkrete Angaben (Menge, Ort, Werkzeug).", "Mein Satz klingt wie aus einem Sachtext."]}]};</script><script>
+(function(){
+const P = window.PAGE; const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const results = {}; let scorable = 0;
+const norm = s => (s||'').toLowerCase().replace(/[„“"'.,;:!?]/g,'').replace(/\s+/g,' ').trim();
+const shuffle = a => {a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a;};
+function el(tag, attrs, html){const e=document.createElement(tag); if(attrs) for(const k in attrs){ if(k==='class') e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!==undefined) e.innerHTML=html; return e;}
+function fb(box, ok, txt){box.className='fb show '+(ok?'ok':'bad'); box.innerHTML=txt;}
+function updateScore(){
+  let got=0,max=0; for(const k in results){got+=results[k][0];max+=results[k][1];}
+  const total = P.ex.reduce((s,e)=>s+(e._max||0),0);
+  const pct = total? Math.round(100*got/total):0;
+  document.getElementById('sc').textContent = got+' / '+total+' Punkte ('+pct+' %)';
+  document.getElementById('bar').style.width = pct+'%';
+  const best = store.get('fitdsb-'+P.id) || {pct:0};
+  if(pct>best.pct) store.set('fitdsb-'+P.id,{pct:pct, date:new Date().toISOString().slice(0,10)});
+  const dm=document.getElementById('donemsg');
+  if(Object.keys(results).length===P.ex.filter(e=>e._max).length){ dm.classList.add('show');
+    dm.innerHTML = pct>=80 ? '<b>Stark!</b> Du hast '+pct+' % erreicht. Trage das Ergebnis in deinen Lernpass ein und mach weiter mit der nächsten Lektion.' :
+      (pct>=50 ? '<b>Gut unterwegs!</b> '+pct+' % – schau dir die rot markierten Aufgaben noch einmal an und wiederhole sie.' : '<b>Noch nicht ganz.</b> '+pct+' % – lies den Merkkasten noch einmal und starte die Übungen neu (Seite neu laden).');
+  }
+}
+function mk(ex, i){
+  const c = el('section',{class:'card'}); c.appendChild(el('h2',null,(i+1)+'. '+ex.title+' <span class="badge">'+({assign:'Zuordnen',mc:'Auswahl',gap:'Lückentext',order:'Reihenfolge',write:'Schreiben',planner:'Werkzeug'})[ex.type]+'</span>'));
+  c.appendChild(el('p',{class:'instr'},ex.instr)); if(ex.html) c.appendChild(el('div',{style:'margin:6px 0 10px'},ex.html));
+  const box = el('div',{class:'fb'}); const btns = el('div',{class:'btns'});
+  const chk = el('button',{class:'main'},'Prüfen'); const sol = el('button',{class:'sec'},'Lösung zeigen'); sol.style.display='none';
+  if(ex.type==='assign'){
+    ex._max = ex.items.length; const rows=[];
+    shuffle(ex.items.map((it,k)=>[it,k])).forEach(([it])=>{ const r=el('div',{class:'row'}); r.appendChild(el('div',{class:'txt'},it[0])); const o=el('div',{class:'opts'});
+      ex.cats.forEach((cat,ci)=>{const b=el('button',null,cat); b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); r.dataset.v=ci;}; o.appendChild(b);});
+      r.appendChild(o); r.dataset.a=it[1]; rows.push(r); c.appendChild(r); });
+    chk.onclick=()=>{let g=0; rows.forEach(r=>{const ok=r.dataset.v!==undefined && +r.dataset.v===+r.dataset.a; r.classList.toggle('ok',ok); r.classList.toggle('bad',!ok); if(ok)g++;});
+      results[i]=[g,ex._max]; fb(box,g===ex._max, g===ex._max?'Alles richtig zugeordnet!':g+' von '+ex._max+' richtig. Rot markierte Zeilen noch einmal prüfen.'); sol.style.display=''; updateScore();};
+    sol.onclick=()=>{rows.forEach(r=>{r.querySelectorAll('button').forEach((b,bi)=>b.classList.toggle('sel',bi===+r.dataset.a)); r.dataset.v=r.dataset.a;});};
+  }
+  if(ex.type==='mc'){
+    ex._max = ex.qs.length; const qs=[];
+    ex.qs.forEach((q,qi)=>{const d=el('div',{class:'q'}); d.appendChild(el('div',{class:'qt'},q.q)); const name='q'+i+'_'+qi;
+      q.opts.forEach((o,oi)=>{const l=el('label'); const inp=el('input',{type:'radio',name:name,value:oi}); l.appendChild(inp); l.appendChild(document.createTextNode(' '+o)); d.appendChild(l);});
+      d.appendChild(el('div',{class:'ex'},q.fb||'')); qs.push([d,q]); c.appendChild(d);});
+    chk.onclick=()=>{let g=0; qs.forEach(([d,q])=>{const s=d.querySelector('input:checked'); d.querySelectorAll('label').forEach((l,li)=>{l.classList.remove('ok','bad'); if(li===q.a && s) l.classList.add('ok');});
+      if(s){ if(+s.value===q.a) g++; else s.parentNode.classList.add('bad'); } d.classList.add('done');});
+      results[i]=[g,ex._max]; fb(box,g===ex._max,g+' von '+ex._max+' richtig.'); updateScore();};
+  }
+  if(ex.type==='gap'){
+    if(ex.bank){const b=el('div',{class:'bank'}); shuffle(ex.bank).forEach(w=>b.appendChild(el('span',null,w))); c.appendChild(b);}
+    const answers=[]; const html = ex.text.replace(/\{\{(.*?)\}\}/g,(m,a)=>{answers.push(a.split('|')); return '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke '+answers.length+'">';});
+    ex._max = answers.length; const t=el('div',{class:'gaptext'},html); c.appendChild(t); const ins=[...t.querySelectorAll('input')];
+    chk.onclick=()=>{let g=0; ins.forEach((inp,k)=>{const ok=answers[k].some(a=>norm(a)===norm(inp.value)); inp.classList.toggle('ok',ok); inp.classList.toggle('bad',!ok); if(ok)g++;});
+      results[i]=[g,ex._max]; fb(box,g===ex._max,g===ex._max?'Alle Lücken richtig!':g+' von '+ex._max+' richtig. (Groß-/Kleinschreibung zählt nicht.)'); sol.style.display=''; updateScore();};
+    sol.onclick=()=>{ins.forEach((inp,k)=>{inp.value=answers[k][0];});};
+  }
+  if(ex.type==='order'){
+    ex._max = ex.items.length; const ol=el('ul',{class:'ord'}); let cur=shuffle(ex.items.map((t,k)=>k)); if(cur.every((v,k)=>v===k)) cur.reverse();
+    const render=()=>{ol.innerHTML=''; cur.forEach((k,pos)=>{const li=el('li'); li.appendChild(el('span',{class:'t'},ex.items[k])); const u=el('button',{'aria-label':'nach oben'},'▲'); const d=el('button',{'aria-label':'nach unten'},'▼');
+      u.onclick=()=>{if(pos>0){[cur[pos-1],cur[pos]]=[cur[pos],cur[pos-1]]; render();}}; d.onclick=()=>{if(pos<cur.length-1){[cur[pos+1],cur[pos]]=[cur[pos],cur[pos+1]]; render();}};
+      li.appendChild(u); li.appendChild(d); ol.appendChild(li);});}; render(); c.appendChild(ol);
+    chk.onclick=()=>{let g=0; [...ol.children].forEach((li,pos)=>{const ok=cur[pos]===pos; li.classList.toggle('ok',ok); li.classList.toggle('bad',!ok); if(ok)g++;});
+      results[i]=[g,ex._max]; fb(box,g===ex._max,g===ex._max?'Perfekte Reihenfolge!':g+' von '+ex._max+' Positionen richtig.'); sol.style.display=''; updateScore();};
+    sol.onclick=()=>{cur=ex.items.map((t,k)=>k); render();};
+  }
+  if(ex.type==='write'){
+    ex._max = 0; const ta=el('textarea',{placeholder:ex.prompt||''}); c.appendChild(ta); const h=el('div',{class:'hints'}); c.appendChild(h);
+    if(ex.keywords){ chk.textContent='Hinweise prüfen'; chk.onclick=()=>{ const v=ta.value; h.innerHTML=''; if(!v.trim()){h.innerHTML='<div>Schreibe zuerst deinen Text.</div>'; return;}
+        ex.keywords.forEach(([lab,re])=>{let ok=false; try{ok=new RegExp(re,'is').test(v);}catch(e){} h.appendChild(el('div',null,(ok?'✅ ':'○ ')+lab));});
+        h.appendChild(el('div',{style:'color:#5b6670'},'Die automatische Prüfung sucht nur nach Signalen – entscheidend ist dein Abgleich mit der Musterlösung.')); }; }
+    else chk.style.display='none';
+    const ck=el('div',{class:'checks'}); ck.appendChild(el('div',{style:'font-weight:600;margin-top:10px'},'Selbstcheck'));
+    (ex.checks||[]).forEach(t=>{const l=el('label'); l.appendChild(el('input',{type:'checkbox'})); l.appendChild(document.createTextNode(' '+t)); ck.appendChild(l);});
+    const m=el('div',{class:'model'},'<b>Musterlösung (eine Möglichkeit):</b><br>'+ex.model); sol.style.display=''; sol.textContent='Musterlösung zeigen';
+    sol.onclick=()=>{ if(!ta.value.trim() && !confirm('Erst selbst versuchen? Musterlösung trotzdem anzeigen?')) return; m.classList.add('show');};
+    c.appendChild(m); c.appendChild(ck);
+  }
+
+  if(ex.type==='planner'){
+    ex._max=0; const D=ex.data; const form=el('div',{class:'pform'}); c.appendChild(form);
+    const fld=(lab,node)=>{const w=el('label',{class:'pf'}); w.appendChild(el('span',null,lab)); w.appendChild(node); form.appendChild(w); return node;};
+    const sel=(opts)=>{const s=el('select'); opts.forEach(o=>{const op=el('option',{value:o[0]},o[1]); s.appendChild(op);}); return s;};
+    const inp=(ph)=>el('input',{type:'text',placeholder:ph});
+    const out=el('div',{class:'pout'}); out.style.display='none'; c.appendChild(out);
+    let make;
+    if(ex.kind==='raster'){
+      const fach=fld('Fach',inp('z. B. Erdkunde')); const kl=fld('Klassenstufe',sel(['5','6','7','8','9','10','11','12','13'].map(x=>[x,'Klasse '+x])));
+      const thema=fld('Thema der Stunde',inp('z. B. Wasserkreislauf')); const ziel=fld('Fachliches Ziel',el('textarea',{placeholder:'Die SuS verstehen …',style:'min-height:60px'}));
+      const op=fld('Operator der Zielaufgabe',sel(Object.keys(D.ops).map(k=>[k,k+' (AFB '+D.ops[k].afb+')'])));
+      make=()=>{const o=D.ops[op.value]; const f=fach.value||'[Fach]', t=thema.value||'[Thema]', z=ziel.value||'[fachliches Ziel]';
+        const url=D.base+'lektion-'+String(o.lektion).padStart(2,'0')+'.html';
+        return '<h3>Sprachbewusste Planung: '+t+' ('+f+', Klasse '+kl.value+')</h3><table><tr><th>Fachliches Ziel</th><td>'+z+'</td></tr><tr><th>Sprachliche Handlung</th><td>Operator <b>'+op.value+'</b> (AFB '+o.afb+'): Die SuS '+o.handlung+'.</td></tr>'+
+        '<tr><th>Wortebene</th><td>'+o.wort+'</td></tr><tr><th>Satzebene</th><td>'+o.satz+'</td></tr><tr><th>Textebene</th><td>'+o.text+'</td></tr></table>'+
+        '<p><b>Sprachliches Lernziel (Vorschlag):</b> Die SuS '+o.handlung.replace(/^(\S+)/,'$1')+' zum Thema „'+t+'“ und verwenden dabei gezielt: '+o.satz.split(';')[0]+'.</p>'+
+        '<p><b>Passende Lektion des Lernkurses:</b> Lektion '+o.lektion+' – <a href="'+url+'">'+url+'</a></p><p class="small">Nächste Schritte: Lernstand mit kurzem Schreibauftrag erheben (Modul 2) · Gerüst wählen (Modul 3, Satzmuster-Kärtchen) · Blended-Sequenz planen (Modul 4).</p>';};
+    }
+    if(ex.kind==='karten'){
+      const h=fld('Schreibhandlung',sel(Object.keys(D.karten).map(k=>[k,k]))); const n=fld('Niveau',sel([['0','★ Basis'],['1','★★ Standard'],['2','★★★ Erweiterung'],['all','alle Stufen (Fading)']]));
+      const fach=fld('Fach / Thema (für die Überschrift)',inp('z. B. Biologie – Fotosynthese'));
+      make=()=>{const K=D.karten[h.value]; const lv=n.value==='all'?[0,1,2]:[+n.value]; const names=['★ Basis','★★ Standard','★★★ Erweiterung'];
+        let x='<h3>Satzmuster-Kärtchen: '+h.value+(fach.value?' · '+fach.value:'')+'</h3>';
+        lv.forEach(i=>{x+='<div class="karte"><div class="kt">'+names[i]+'</div><ul>'+K[i].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>';});
+        return x+'<p class="small">Fading: Kärtchen zunächst offen auslegen, später nur noch auf Nachfrage geben, schließlich durch die Checkliste aus Lektion 10 ersetzen.</p>';};
+    }
+    if(ex.kind==='sequenz'){
+      const l=fld('Lektion des Lernkurses',sel(D.lektionen.map(a=>[a[0],'Lektion '+a[0]+' · '+a[1]]))); const m=fld('Blended-Learning-Modell',sel(Object.keys(D.modelle).map(k=>[k,k])));
+      const fach=fld('Fach / Lerngruppe',inp('z. B. Geographie 8b'));
+      make=()=>{const nn=l.value, url=D.base+'lektion-'+String(nn).padStart(2,'0')+'.html', f=fach.value||'[Fach]'; const title=D.lektionen.find(a=>String(a[0])===String(nn))[1];
+        let x='<h3>Blended-Sequenz: Lektion '+nn+' „'+title+'“ · '+f+'</h3><p class="small">Modell: '+m.value+'</p><table>';
+        D.modelle[m.value].forEach(r=>{x+='<tr><th>'+r[0]+'</th><td>'+r[1].replaceAll('{n}',nn).replaceAll('{url}','<a href="'+url+'">'+url+'</a>').replaceAll('{fach}',f)+'</td></tr>';});
+        return x+'</table><p class="small">Verbindlichkeit: Das Online-Ergebnis (Prozentwert, eigener Satz) wird in der folgenden Präsenzphase gebraucht.</p>';};
+    }
+    const b1=el('button',{class:'main'},'Erstellen'), b2=el('button',{class:'sec'},'Kopieren'), b3=el('button',{class:'sec'},'Drucken'); b2.disabled=true; b3.disabled=true;
+    b1.onclick=()=>{out.innerHTML=make(); out.style.display='block'; b2.disabled=false; b3.disabled=false; c.classList.add('used'); fb(box,true,'Fertig – Sie können das Ergebnis kopieren (z. B. in Ihre Stundenplanung) oder drucken.');};
+    b2.onclick=()=>{const txt=out.innerText; const done=()=>fb(box,true,'In die Zwischenablage kopiert.');
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());} else fallback();
+      function fallback(){const t=el('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); done();}catch(e){fb(box,false,'Kopieren nicht möglich – bitte Text markieren und manuell kopieren.');} t.remove();}};
+    b3.onclick=()=>{document.querySelectorAll('.printme').forEach(x=>x.classList.remove('printme')); c.classList.add('printme'); document.body.classList.add('printing'); window.print(); setTimeout(()=>document.body.classList.remove('printing'),500);};
+    btns.appendChild(b1); btns.appendChild(b2); btns.appendChild(b3); c.appendChild(btns); c.appendChild(box); return c;
+  }
+  btns.appendChild(chk); btns.appendChild(sol); c.appendChild(btns); c.appendChild(box); return c;
+}
+const host=document.getElementById('ex'); P.ex.forEach((ex,i)=>host.appendChild(mk(ex,i))); updateScore();
+document.getElementById('reset').onclick=()=>location.reload();
+})();
+</script></body></html>

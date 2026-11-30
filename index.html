@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit in… Durchgängige Sprachbildung – Interaktive Übungen</title><style>
+:root{--ink:#1f2933;--muted:#5b6670;--line:#d9dee3;--bg:#f7f8fa;--acc:#0f6e74;--acc2:#e07b39;--ok:#2e7d32;--bad:#c62828;--okbg:#e8f5e9;--badbg:#fdecea}
+*{box-sizing:border-box}body{margin:0;font-family:"Fira Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+header{background:var(--acc);color:#fff;padding:18px 16px 14px}header.S{background:#9a4a14}
+header .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}header h1{margin:4px 0 2px;font-size:24px;line-height:1.2}header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.merke{border-left:6px solid var(--acc2);background:#fff8f2}.merke h2{margin-top:0;font-size:18px}
+h2{font-size:19px;margin:0 0 6px}.instr{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #eef0f2}.row:first-of-type{border-top:0}
+.row .txt{flex:1 1 280px}.opts{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:var(--acc)}button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc);border-radius:8px;padding:8px 16px}button.sec{border-radius:8px}
+.row.ok{background:var(--okbg)}.row.bad{background:var(--badbg)}
+.fb{margin-top:10px;font-size:15px;padding:8px 10px;border-radius:8px;display:none}.fb.show{display:block}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.q{padding:10px 0;border-top:1px solid #eef0f2}.q:first-of-type{border-top:0}.q .qt{font-weight:600;margin-bottom:6px}
+.q label{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin:5px 0;cursor:pointer}.q label.ok{background:var(--okbg);border-color:var(--ok)}.q label.bad{background:var(--badbg);border-color:var(--bad)}
+.q .ex{font-size:14.5px;color:var(--muted);margin-top:4px;display:none}.q.done .ex{display:block}
+.gaptext{line-height:2.3}.gaptext input{font:inherit;font-size:16px;width:10.5em;max-width:60vw;padding:2px 6px;border:none;border-bottom:2px solid var(--acc);background:#f2fbfb}
+.gaptext input.ok{background:var(--okbg);border-color:var(--ok)}.gaptext input.bad{background:var(--badbg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bank span{background:#eef6f6;border:1px dashed var(--acc);border-radius:6px;padding:2px 8px;font-size:15px}
+.ord li{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fff;list-style:none}
+.ord li .t{flex:1}.ord{padding:0;margin:0}.ord li.ok{background:var(--okbg)}.ord li.bad{background:var(--badbg)}
+.ord button{padding:2px 9px;border-radius:6px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.model{display:none;background:#f3f7ff;border:1px solid #c9d6f5;border-radius:8px;padding:10px;margin-top:10px}.model.show{display:block}
+.hints{margin-top:8px;font-size:15px}.hints div{margin:2px 0}
+.checks label{display:block;margin:4px 0;font-size:15.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.score{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:10px;background:#eceff1;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+nav.pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0 70px;flex-wrap:wrap}nav.pn a{color:var(--acc);font-weight:600;text-decoration:none}
+.badge{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;background:#eceff1;color:var(--muted);margin-left:6px}
+.done-msg{display:none}.done-msg.show{display:block}
+
+.pform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pf{display:flex;flex-direction:column;font-size:14.5px;color:var(--muted)}.pf span{margin-bottom:3px}
+.pf input,.pf select,.pf textarea{width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;padding:7px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+@media(max-width:600px){.pform{grid-template-columns:minmax(0,1fr)}}
+.pout{margin-top:12px;border:1px solid #c9d6f5;background:#f8faff;border-radius:10px;padding:12px}.pout h3{margin:0 0 8px;font-size:17px}
+.pout table{border-collapse:collapse;width:100%;font-size:15px}.pout th,.pout td{border:1px solid #d5dce6;padding:6px 8px;text-align:left;vertical-align:top}.pout th{width:30%;background:#eef3fb}
+.pout .small,.small{font-size:13.5px;color:var(--muted)}.karte{border:2px dashed var(--acc);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}.karte .kt{font-weight:600;color:var(--acc)}.karte ul{margin:4px 0 0 18px;padding:0}
+button:disabled{opacity:.45;cursor:default}
+@media print{header,nav.pn,.score,footer,.merke,.btns,.fb,.done-msg{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}
+ body.printing #ex>section:not(.printme){display:none} body.printing .pform{display:none}}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 10px 80px}
+.grid a{display:block;text-decoration:none;color:var(--ink)}.grid .card{margin:10px 0}.grid .card:hover{border-color:var(--acc)}
+</style></head>
+<body><header><div class="k">Interaktive Übungen zum Handbuch</div><h1>Fit in… Durchgängige Sprachbildung</h1><p>Alltagssprache · Bildungssprache · Fachsprache – progressiv üben, mit sofortiger Rückmeldung</p></header>
+<main><section class="card merke"><h2>So funktioniert's</h2><div>Jede Lektion im Handbuch endet mit einem QR-Code, der direkt zur passenden Übungsseite führt. Die Übungen geben dir sofort Rückmeldung. Dein bestes Ergebnis wird <b>nur auf diesem Gerät</b> gespeichert (kein Login, keine Daten an Dritte) und hier als Prozentwert angezeigt.</div></section>
+<h2 style="margin-top:22px">Lernkurs für Schülerinnen und Schüler</h2><div class="grid"><a href="lektion-01.html"><div class="card"><h2>Lektion 1 · Wer spricht hier?<span class="badge" data-id="l01">–</span></h2><p class="instr" style="margin:0">Alltagssprache, Bildungssprache und Fachsprache unterscheiden · Stufe I: Erkennen</p></div></a><a href="lektion-02.html"><div class="card"><h2>Lektion 2 · Nähe und Distanz<span class="badge" data-id="l02">–</span></h2><p class="instr" style="margin:0">Vom Sprechen zum Schreiben · Stufe I: Erkennen</p></div></a><a href="lektion-03.html"><div class="card"><h2>Lektion 3 · Wörter mit Gewicht<span class="badge" data-id="l03">–</span></h2><p class="instr" style="margin:0">Präzise Verben, Nominalisierungen, Fachwörter · Stufe I: Erkennen</p></div></a><a href="lektion-04.html"><div class="card"><h2>Lektion 4 · Sätze verknüpfen<span class="badge" data-id="l04">–</span></h2><p class="instr" style="margin:0">Konnektoren und Satzgefüge · Stufe II: Gestalten</p></div></a><a href="lektion-05.html"><div class="card"><h2>Lektion 5 · Sachlich und unpersönlich<span class="badge" data-id="l05">–</span></h2><p class="instr" style="margin:0">Passiv, man-Sätze und Nominalstil – richtig dosiert · Stufe II: Gestalten</p></div></a><a href="lektion-06.html"><div class="card"><h2>Lektion 6 · Operatoren verstehen<span class="badge" data-id="l06">–</span></h2><p class="instr" style="margin:0">Was die Aufgabe wirklich will · Stufe II: Gestalten</p></div></a><a href="lektion-07.html"><div class="card"><h2>Lektion 7 · Sachtexte und Diagramme erschließen<span class="badge" data-id="l07">–</span></h2><p class="instr" style="margin:0">Lesestrategien und Diagramme versprachlichen · Stufe III: Anwenden</p></div></a><a href="lektion-08.html"><div class="card"><h2>Lektion 8 · Beschreiben und erklären<span class="badge" data-id="l08">–</span></h2><p class="instr" style="margin:0">Textprozeduren für Vorgänge und Zusammenhänge · Stufe III: Anwenden</p></div></a><a href="lektion-09.html"><div class="card"><h2>Lektion 9 · Argumentieren und wiedergeben<span class="badge" data-id="l09">–</span></h2><p class="instr" style="margin:0">These, Begründung, Beleg – und fremde Positionen im Konjunktiv I · Stufe III: Anwenden</p></div></a><a href="lektion-10.html"><div class="card"><h2>Lektion 10 · Register wechseln<span class="badge" data-id="l10">–</span></h2><p class="instr" style="margin:0">Adressatengerecht schreiben und überarbeiten · Stufe IV: Transfer</p></div></a></div>
+<h2 style="margin-top:22px">Werkstatt für Lehrkräfte</h2><div class="grid"><a href="m1.html"><div class="card"><h2>Modul 1 · Grundlagen der Durchgängigen Sprachbildung<span class="badge" data-id="m1">–</span></h2><p class="instr" style="margin:0">Werkstatt für Lehrkräfte: Begriffe, Modelle, Rahmenvorgaben</p></div></a><a href="m2.html"><div class="card"><h2>Modul 2 · Diagnose und sprachbewusste Planung<span class="badge" data-id="m2">–</span></h2><p class="instr" style="margin:0">Werkstatt für Lehrkräfte: Sprachstand erfassen, sprachliche Ziele ableiten · mit Planungswerkzeug</p></div></a><a href="m3.html"><div class="card"><h2>Modul 3 · Scaffolding und Methodenwerkzeuge<span class="badge" data-id="m3">–</span></h2><p class="instr" style="margin:0">Werkstatt für Lehrkräfte: sprachliche Gerüste bauen – und wieder abbauen · mit Planungswerkzeug</p></div></a><a href="m4.html"><div class="card"><h2>Modul 4 · Blended Learning sprachbildend gestalten<span class="badge" data-id="m4">–</span></h2><p class="instr" style="margin:0">Werkstatt für Lehrkräfte: Online- und Präsenzphasen verzahnen · mit Planungswerkzeug</p></div></a></div></main>
+<footer>© Ulrich Schmalz</footer>
+<script>document.querySelectorAll('[data-id]').forEach(b=>{try{const r=JSON.parse(localStorage.getItem('fitdsb-'+b.dataset.id)); if(r){b.textContent=r.pct+' %'; b.style.background=r.pct>=80?'#e8f5e9':'#fff3e0';}}catch(e){}});</script>
+</body></html>
